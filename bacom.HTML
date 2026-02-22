@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BACOM: Zamanın ve Metalin Efendisi</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:black;
+    color:white;
+    overflow:hidden;
+}
+
+/* Animasyonlu metal arkaplan */
+body::before{
+    content:"";
+    position:fixed;
+    width:200%;
+    height:200%;
+    background:radial-gradient(circle at center,#001133,#000000);
+    animation:spin 20s linear infinite;
+    z-index:-1;
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+#game{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:90%;
+    max-width:900px;
+    text-align:center;
+}
+
+h1{
+    font-size:42px;
+    text-shadow:0 0 20px #00aaff;
+}
+
+#story{
+    min-height:140px;
+    margin:25px 0;
+    font-size:20px;
+    transition:0.4s;
+}
+
+button{
+    padding:12px 20px;
+    margin:10px;
+    background:black;
+    border:2px solid #00aaff;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#00aaff;
+    box-shadow:0 0 20px #00aaff;
+}
+</style>
+</head>
+<body>
+
+<div id="game">
+    <h1>🎬 BACOM: Zamanın ve Metalin Efendisi</h1>
+    <div id="story"></div>
+    <div id="choices"></div>
+</div>
+
+<script>
+let chaos=0;
+let metal=0;
+let humor=0;
+
+const story=document.getElementById("story");
+const choices=document.getElementById("choices");
+
+function update(text,options){
+    story.innerHTML=text;
+    choices.innerHTML="";
+    options.forEach(opt=>{
+        let btn=document.createElement("button");
+        btn.innerText=opt.text;
+        btn.onclick=opt.action;
+        choices.appendChild(btn);
+    });
+}
+
+function start(){
+    update(
+        "İstanbul sokakları. Zaman dondu. Elinde taş ekmek var.",
+        [
+            {text:"Drone'a fırlat",action:()=>{chaos++;next();}},
+            {text:"Saat kulesine çık",action:()=>{metal++;next();}},
+            {text:"Fırıncı amcayı uyandır",action:()=>{humor++;next();}}
+        ]
+    );
+}
+
+function next(){
+    update(
+        "Evren titredi. Tofaş Kartal gökyüzünden indi.",
+        [
+            {text:"Yanla!",action:()=>{metal++;ending();}},
+            {text:"Korna çal!",action:()=>{humor++;ending();}},
+            {text:"Zenon farları yak!",action:()=>{chaos++;ending();}}
+        ]
+    );
+}
+
+function ending(){
+
+    let score = metal*3 + humor*2 - chaos;
+    let number = Math.abs(score) % 45; // 45 farklı son
+
+    const endings=[
+"Metal Tahtın Sahibi Oldun",
+"Zaman Sülükleri Kazandı",
+"Tofaş Uzay Gemisine Dönüştü",
+"Ay Üssü Kahkahayla Çöktü",
+"Sessizlik Devi Yok Oldu",
+"Evren Hacklendi",
+"Kahkaha Enerjisi Patladı",
+"Bacom Efsane Oldu",
+"Kara Delik Açıldı",
+"Yeni Metal Çağ Başladı",
+"Direksiyon Sende Kaldı",
+"Simülasyon Ortaya Çıktı",
+"Kont Kaçtı",
+"Dünya Kurtuldu",
+"Tofaş Tanrı Moduna Geçti",
+"Galaktik BKM Kuruldu",
+"Zaman Resetlendi",
+"Metallica Uyandı",
+"Kahkaha Silah Oldu",
+"Kaos Tahtı Kuruldu",
+"Evren Eğildi",
+"Gülme Kupası Parladı",
+"Yeni Boyut Açıldı",
+"Gerçeklik Çözüldü",
+"Bacom Sonsuz Oldu",
+"Zaman Seninle Konuştu",
+"Metal Rüzgarı Esti",
+"Kahkaha Depremi Oldu",
+"Uzayda Yanladın",
+"Tofaş Warp Yaptı",
+"Karanlık Dağıldı",
+"Işık Patladı",
+"Evren Alkışladı",
+"Kont Eridi",
+"Drone Ordusu Geldi",
+"Metal Fırtına Koptu",
+"Zaman Parçalandı",
+"Kader Değişti",
+"Bacom Kayboldu",
+"Yeni Kahraman Doğdu",
+"Metal Evren Kuruldu",
+"Kahkaha Sonsuzlaştı",
+"Zenon Gücü Taştı",
+"Direksiyon Kilitlendi",
+"Oyun Bitmedi..."
+];
+
+    update(
+        "<h2>SON #" + number + "</h2><br>" + endings[number],
+        [
+            {text:"Tekrar Oyna",action:reset}
+        ]
+    );
+}
+
+function reset(){
+    chaos=0; metal=0; humor=0;
+    start();
+}
+
+start();
+</script>
+
+</body>
+</html>
